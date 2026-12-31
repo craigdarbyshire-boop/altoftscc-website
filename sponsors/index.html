@@ -26,12 +26,11 @@
   .way img { width:100%; height:auto; border-radius:12px; display:block; border:1px solid var(--line); }
   @media (max-width:560px) { .way { grid-template-columns:1fr; gap:10px; } }
   form { display:grid; gap:18px; margin-top:14px; }
-  label, legend { font-weight:650; }
+  label { font-weight:650; }
   label > small, .hint { display:block; font-weight:400; }
-  input[type=text], input[type=email], input[type=tel], select, textarea { display:block; width:100%; margin-top:6px; padding:12px; font:inherit; color:inherit; background:var(--box); border:1px solid var(--muted); border-radius:10px; }
+  input[type=text], input[type=email], input[type=tel], textarea { display:block; width:100%; margin-top:6px; padding:12px; font:inherit; font-weight:400; color:inherit; background:var(--box); border:1px solid var(--muted); border-radius:10px; }
   textarea { min-height:104px; resize:vertical; }
   input[type=file] { display:block; width:100%; margin-top:8px; font:inherit; }
-  fieldset { border:0; margin:0; padding:0; display:grid; gap:8px; }
   .tick { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
   .tick input { width:22px; height:22px; margin:1px 0 0; flex:none; accent-color:var(--red); }
   :focus-visible { outline:3px solid var(--red); outline-offset:2px; }
@@ -65,29 +64,21 @@
   <section class="way"><div><h3>Match sponsor</h3><p>Your name and logo show on the live score for that game. It is the match ball for men's games and the match day for women's games.</p></div><img src="app-live.png" width="780" height="455" loading="lazy" alt="A live score with Match ball sponsored by, a business name and a logo"></section>
 
   <h2 id="form">Send us your details</h2>
-  <p>It takes about five minutes. We check everything before it goes in the app.</p>
+  <p>We only need your logo, a short description, a link and who to contact. We check everything before it goes in the app.</p>
   <div class="done" id="done" tabindex="-1" hidden><h3>Thank you, we have your details</h3><p style="margin:0">We will check them and be in touch. If you need to change anything, email <a href="mailto:Altoftscricketclub@gmail.com">Altoftscricketclub@gmail.com</a>.</p></div>
   <form id="f" novalidate>
     <label>Your logo<small>PNG or JPG works best. It shows on a white background, and wide logos fit better than tall ones.</small><input type="file" id="logo" accept="image/*"></label>
     <label>Business name<small>Up to 60 characters</small><input type="text" id="name" maxlength="60" autocomplete="organization"></label>
     <label>About your business<small>Up to 200 characters, which is about 30 words. Say what you do and where.</small><textarea id="about" maxlength="200" aria-describedby="left"></textarea><small id="left">200 characters left</small></label>
-    <label>Type of business<select id="cat"><option value="">Choose one</option><option>Builders &amp; joiners</option><option>Plumbing &amp; heating</option><option>Electricians</option><option>Food &amp; drink</option><option>Motors</option><option>Shops &amp; services</option><option value="other">Something else</option></select></label>
-    <label id="otherBox" hidden>What type of business is it?<input type="text" id="other" maxlength="40"></label>
-    <label>Website or Facebook page (optional)<small>Where people go when they tap your logo</small><input type="text" id="link" maxlength="300" inputmode="url" autocapitalize="off" autocomplete="url" placeholder="www.yourbusiness.co.uk"></label>
+    <label>Link (optional)<small>Your website or Facebook page</small><input type="text" id="link" maxlength="300" inputmode="url" autocapitalize="off" autocomplete="url" placeholder="www.yourbusiness.co.uk"></label>
     <div><div style="font-weight:650;margin-bottom:6px">How you will look on the Sponsors page</div>
       <div class="card" aria-live="off"><div class="logo" id="pl">Your logo</div><b id="pn">Your business</b><span class="visit" id="pv" hidden>Visit</span><p id="pa">Your description</p></div></div>
-    <fieldset><legend>What are you interested in? (optional)</legend>
-      <label class="tick"><input type="checkbox" name="i" value="Club sponsor">Club sponsor</label>
-      <label class="tick"><input type="checkbox" name="i" value="Player sponsor">Player sponsor</label>
-      <label class="tick"><input type="checkbox" name="i" value="Match ball sponsor">Match ball sponsor (men's games)</label>
-      <label class="tick"><input type="checkbox" name="i" value="Match day sponsor">Match day sponsor (women's games)</label>
-      <label class="tick"><input type="checkbox" name="i" value="Not sure yet">Not sure yet</label></fieldset>
-    <label>Your name<input type="text" id="contact" maxlength="80" autocomplete="name"></label>
-    <label>Your email<input type="email" id="email" maxlength="200" autocomplete="email"></label>
-    <label>Your phone (optional)<input type="tel" id="phone" maxlength="30" autocomplete="tel"></label>
+    <label>Contact name<input type="text" id="contact" maxlength="80" autocomplete="name"></label>
+    <label>Contact email<input type="email" id="email" maxlength="200" autocomplete="email"></label>
+    <label>Contact phone (optional)<input type="tel" id="phone" maxlength="30" autocomplete="tel"></label>
     <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" id="website2" tabindex="-1" autocomplete="off"></label></div>
     <label class="tick"><input type="checkbox" id="agree"><span>I am allowed to share this logo, and the club can show it with these details in its app, on its website and on match and team pictures.</span></label>
-    <p class="muted" style="margin:0">Your name, email and phone are only for the club to contact you about sponsorship. They never show in the app. Email us at any time to have them removed.</p>
+    <p class="muted" style="margin:0">The contact details are only for the club to contact you about sponsorship. They never show in the app. Email us at any time to have them removed.</p>
     <p class="err" id="err" role="alert"></p>
     <button id="go">Send to the club</button>
   </form>
@@ -101,9 +92,9 @@
   var show = function () {
     $('left').textContent = (200 - $('about').value.length) + ' characters left';
     $('pn').textContent = $('name').value.trim() || 'Your business'; $('pa').textContent = $('about').value.trim() || 'Your description';
-    $('pv').hidden = !$('link').value.trim(); $('otherBox').hidden = $('cat').value !== 'other';
+    $('pv').hidden = !$('link').value.trim();
   };
-  ['name', 'about', 'link', 'cat'].forEach(function (k) { $(k).addEventListener('input', show); });
+  ['name', 'about', 'link'].forEach(function (k) { $(k).addEventListener('input', show); });
 
   // any picture the browser can open becomes a PNG no more than 1000 across (or a JPG if that is still too big), so photos lose their location too
   function readLogo(file) {
@@ -137,13 +128,13 @@
       if (!logo) return fail('Add your logo.', 'logo');
       if (!v('name')) return fail('Add your business name.', 'name');
       if (!v('about')) return fail('Add a short description of your business.', 'about');
-      if (!v('contact')) return fail('Add your name.', 'contact');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return fail('Check your email address.', 'email');
+      if (!v('contact')) return fail('Add a contact name.', 'contact');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return fail('Check the contact email address.', 'email');
       if (!$('agree').checked) return fail('Tick the box to say we can use your logo.', 'agree');
       $('go').textContent = 'Sending…';
       var r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        name: v('name'), about: v('about'), category: v('cat') === 'other' ? v('other') : v('cat'), link: v('link'), contact: v('contact'), email: v('email'), phone: v('phone'), website2: $('website2').value,
-        interests: Array.from(document.querySelectorAll('input[name=i]:checked')).map(function (x) { return x.value; }), agree: true, logo: logo.split(',')[1] }) });
+        name: v('name'), about: v('about'), link: v('link'), contact: v('contact'), email: v('email'), phone: v('phone'), website2: $('website2').value,
+        agree: true, logo: logo.split(',')[1] }) });
       var a = await r.json().catch(function () { return {}; });
       if (!r.ok || !a.ok) return fail(a.error || 'Something went wrong and your details were not sent. Please try again, or email Altoftscricketclub@gmail.com.');
       $('f').hidden = true; $('done').hidden = false; $('done').focus(); $('done').scrollIntoView({ block: 'center' });
